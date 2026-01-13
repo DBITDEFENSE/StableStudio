@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --dpl-night: #0c1222;
+  --dpl-graphite: #111a2e;
+  --dpl-slate: #26324a;
+  --dpl-snow: #f7f9fc;
+  --dpl-white: #ffffff;
+  --dpl-mist: #d6dbe6;
+  --dpl-text: #0b1020;
+  --dpl-text-muted: #55607a;
+  --dpl-text-dark: #f7f9fc;
+  --dpl-text-muted-dark: #a8b1c6;
+  --dpl-teal: #0e7c7a;
+  --dpl-aqua: #19d3c5;
+  --dpl-violet: #4c3dcc;
+  --dpl-violet-bright: #8b7cff;
+  --dpl-spectrum: linear-gradient(90deg, #19d3c5 0%, #2d7dff 50%, #8b7cff 100%);
+  --dpl-hero: linear-gradient(135deg, #0c1222 0%, #111a2e 60%, #0e7c7a 140%);
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-snow text-text antialiased;
+  font-feature-settings: "ss01", "cv01", "cv02";
+}
+
+body.dark {
+  @apply bg-night text-textDark;
+}
+
+.glass-card {
+  background: rgba(17, 26, 46, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 48px rgba(12, 18, 34, 0.4);
+  backdrop-filter: blur(18px);
+}
+
+.hero-aurora {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.hero-blob {
+  position: absolute;
+  width: 40rem;
+  height: 40rem;
+  border-radius: 999px;
+  filter: blur(60px);
+  opacity: 0.45;
+  mix-blend-mode: screen;
+  animation: drift 22s ease-in-out infinite;
+}
+
+.hero-blob:nth-child(1) {
+  background: radial-gradient(circle, rgba(25, 211, 197, 0.65), rgba(25, 211, 197, 0));
+  top: -12rem;
+  left: -8rem;
+}
+
+.hero-blob:nth-child(2) {
+  background: radial-gradient(circle, rgba(139, 124, 255, 0.65), rgba(139, 124, 255, 0));
+  bottom: -14rem;
+  right: -8rem;
+  animation-delay: -6s;
+}
+
+.hero-blob:nth-child(3) {
+  background: radial-gradient(circle, rgba(45, 125, 255, 0.6), rgba(45, 125, 255, 0));
+  top: 10rem;
+  right: 20%;
+  animation-delay: -12s;
+}
+
+.noise-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(40px, -30px, 0) scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-blob {
+    animation: none;
+  }
+}
+
+.section-grid {
+  background-image: radial-gradient(rgba(25, 211, 197, 0.1) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+code {
+  @apply text-aqua;
+}
